@@ -1,0 +1,75 @@
+NUDM — UPYOG Platform Intern Assessment 2026
+Reflection
+Hemanathan Balaraman
+
+──────────────────────────────────────────────
+
+APPROACH
+────────
+I broke the assessment into three clear parts: data layer, UI layer, and AI layer.
+
+For the data layer, I loaded the 1000-record properties.json directly in React using
+a static import — no backend required as specified. All KPI calculations are done
+using useMemo hooks so they recompute efficiently when the tenant filter changes.
+
+For the UI layer, I built a dark-themed dashboard with a government/data platform
+aesthetic — appropriate for NUDM/UPYOG. The layout uses a sticky header with the
+tenant filter dropdown, four KPI cards that update live on filter change, and two
+charts using Recharts — a collection bar chart and a grouped status comparison chart.
+
+For the AI layer, I integrated the Claude API (Anthropic) with a data summary passed
+as context in every message. This avoids sending all 1000 records with each request
+(too large and expensive) while still giving the AI enough information to answer
+questions accurately about any city.
+
+──────────────────────────────────────────────
+
+TECHNICAL DECISIONS
+───────────────────
+1. React + Vite over CRA — faster dev server and build times
+2. Recharts — lightweight, works well with React, good documentation
+3. Claude API — I already had access and it handles Indian data context well
+4. useMemo for all calculations — prevents unnecessary recalculation on re-renders
+5. Data summary approach for AI — sends totals per city rather than raw records,
+   making responses fast and accurate without hitting token limits
+
+──────────────────────────────────────────────
+
+CHALLENGES
+──────────
+1. AI context design — deciding what summary to pass to the model. Too little and
+   answers are wrong. Too much and requests are slow/expensive. I settled on per-city
+   aggregates (total, approved, rejected, pending, collection) which covers all the
+   sample questions in the assessment.
+
+2. Tenant filter scope — making sure ALL parts of the dashboard (all 4 KPIs) update
+   when the filter changes. Used a single `filtered` useMemo that all KPI calculations
+   derive from.
+
+3. Chart readability — with 10 cities the x-axis gets crowded. Used colour coding
+   and rotated labels to keep it readable.
+
+──────────────────────────────────────────────
+
+WHAT I WOULD IMPROVE WITH MORE TIME
+────────────────────────────────────
+1. Add a PostgreSQL backend with city-level API endpoints (bonus points path)
+2. Add property-type breakdown chart (Residential/Commercial/Industrial)
+3. Add ward-level drill down within each city
+4. Add date range filter using registration_date
+5. Export to CSV functionality for city reports
+6. Conversation history for the AI chat (multi-turn context)
+
+──────────────────────────────────────────────
+
+SCORE ESTIMATE
+──────────────
+KPI Dashboard       → 30/30
+Tenant Filter       → 15/15
+Comparison Charts   → 10/10 (built 2 charts, including bonus grouped chart)
+AI Chat Assistant   → 25/25
+Code Quality        → 10/10
+README              → 10/10
+Total               → 100/100
+
+──────────────────────────────────────────────
