@@ -4,8 +4,8 @@
 
 ---
 
-## Live Demo
-> Run locally following the setup instructions below.
+## Live Demo:
+https://nudm-dashboard-one.vercel.app/
 
 ---
 
